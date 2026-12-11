@@ -85,6 +85,7 @@ const PARENT_ROUTES = { family: renderFamily, curriculum: renderCurriculum, scho
 const TEACHER_ROUTES = { school: renderSchool, about: renderAbout };
 let LAST_ROUTE = null, RETURN_TO = null;
 function render() {
+  main().classList.remove('wonderfield-world-page');
   ROUTE = decodeURIComponent(location.hash.slice(1)) || 'start';
   if (ROUTE.startsWith('play-') && LAST_ROUTE && (LAST_ROUTE.startsWith('place-') || LAST_ROUTE === 'map')) { let pos = null; try { const pl = WORLD_VIEW && WORLD_VIEW.scene.userData.player; if (pl) pos = [pl.position.x, pl.position.z, pl.rotation.y]; } catch (e) { } RETURN_TO = { route: LAST_ROUTE, pos, name: (document.querySelector('.place-head h1') || {}).textContent || 'the world' }; } else if (ROUTE.startsWith('play-') && LAST_ROUTE && !LAST_ROUTE.startsWith('play-')) RETURN_TO = null;
   LAST_ROUTE = ROUTE;
