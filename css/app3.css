@@ -153,3 +153,19 @@ body.reduce-motion .stage-wrap *,body.reduce-motion .result *{animation:none!imp
 @media(max-width:900px){.wf-place-rail{grid-template-columns:repeat(4,minmax(0,1fr))}.wf-destination-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-world-stage .scene3d{height:68svh;min-height:430px}}
 @media(max-width:600px){.main.wonderfield-world-page{padding:17px 12px 36px}.wf-world-welcome{display:block;margin-bottom:13px}.wf-world-welcome p{font-size:13px;line-height:1.45}.wf-world-actions{margin-top:12px}.wf-world-actions .btn{flex:1;font-size:12px;padding:10px 9px}.wf-world-stage .scene3d{height:66svh;min-height:430px;margin:0;border-radius:18px}.wf-world-caption{left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:10px;padding:8px 11px}.wf-place-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-place-card{padding:11px}.wf-place-card>span{font-size:23px}.wf-destination-rail{grid-template-columns:1fr}.wf-rail-heading{align-items:start}.wf-rail-heading h2{font-size:21px}.wf-progress{font-size:10px}.wf-people-drawer .chars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.wf-place-card{transition:none}}
+
+
+/* Wonderfield town directory — a proper explorable high street, not a flat menu. */
+.wf-town-life{margin:34px 0 26px;padding:clamp(18px,3vw,30px);border-radius:24px;background:linear-gradient(145deg,#f2f0e8,#e8eee8);border:1px solid #dce3da}
+.wf-town-life .wf-rail-heading{margin-bottom:18px}
+.wf-town-life .wf-rail-heading p{max-width:62ch;color:#596963;line-height:1.55;margin:7px 0 0}
+.wf-town-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wf-town-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border-radius:16px;background:var(--place-tint,#fff);border:1px solid rgba(39,58,48,.1);color:#263a36;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.wf-town-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(32,54,42,.1)}
+.wf-town-card>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.wf-town-card strong{font-size:14px;line-height:1.25}
+.wf-town-card small{font-size:11px;line-height:1.35;color:#58675f}
+.wf-town-card>b{font-size:19px;color:#587263}
+.wf-town-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.68);font-size:23px}
+@media(max-width:760px){.wf-town-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-town-card{padding:11px;gap:9px}.wf-town-icon{width:36px;height:36px;font-size:20px}.wf-town-card strong{font-size:13px}}
+@media(max-width:390px){.wf-town-grid{grid-template-columns:1fr}}
