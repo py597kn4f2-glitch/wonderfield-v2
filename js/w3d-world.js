@@ -344,7 +344,7 @@
   const APPROACH = { townhall: [0, 1.6], greattree: [0, 2.9], mushroom: [0, 2.6], windmill: [0, 5.4], greenhouse: [0, 4.4], waterfall: [-4.6, 2.6], bridge: [-5.4, 0], firestation: [0, 0.9], library: [0, 0.8], museum: [0, 1.5], hospital: [0, 0.8], shop: [0, 0.8], lab: [0, -0.8], barn: [0, 0.8], hall: [0, 0.8], bakery: [0, 0.8], billboard: [0, -1.5], bus: [0, 2.2], oak: [0, 2.5], pond: [0, 3.2] };
   const AREAS = {
     home: { c: [0, -6], r: 11, spawn: [0, 5, Math.PI] }, garden: { c: [0, -30], r: 15, spawn: [4, -17, Math.PI] },
-    neighbourhood: { c: [41, 0], r: 18, spawn: [36, 12.2, Math.PI / 2] }, town: { c: [88, 2], r: 24, spawn: [72, 12.2, Math.PI / 2] },
+    neighbourhood: { c: [41, 0], r: 18, spawn: [36, 12.2, Math.PI / 2] }, town: { c: [88, 2], r: 48, spawn: [72, 12.2, Math.PI / 2] },
     village: { c: [-47, -34], r: 22, spawn: [-45, -12, Math.PI] }, world: { c: [20, 44], r: 15, spawn: [20, 27, 0] },
     studio: { c: [-48, 34], r: 12, spawn: [-48, 22, 0] },
     station: { c: [92, 46], r: 12, spawn: [89.75, 31, 0] }, park: { c: [46, 32.5], r: 9, spawn: [38, 24.6, 0] }
