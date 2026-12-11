@@ -144,6 +144,10 @@ function renderMap() {
       <div class="wf-rail-heading"><div><div class="eyebrow">NEW WORLDS TO DISCOVER</div><h2>Step somewhere extraordinary.</h2></div></div>
       <div class="wf-destination-rail">${destinations.map(d=>`<a class="wf-destination" href="#place-${d.id}" style="--dest-tint:${d.tint}"><span>${icon[d.id]||'✦'}</span><div><strong>${esc(d.name)}</strong><small>${esc(d.intro.split(':')[1]||'Explore a new world of ideas.')}</small></div><b>→</b></a>`).join('')}</div>
     </section>
+    <section class="wf-town-life">
+      <div class="wf-rail-heading"><div><div class="eyebrow">THE HIGH STREET & BEYOND</div><h2>A town full of things to do.</h2><p>Every door leads somewhere. Visit a place, meet the people who work there, and try the real-life skills inside.</p></div></div>
+      <div class="wf-town-grid">${(window.SIM ? SIM.INSIDES.filter(p=>['town','neighbourhood'].includes(p.parent)) : []).map(p=>`<a class="wf-town-card" href="#place-${p.id}" style="--place-tint:${p.tint||'#edf0e8'}"><span class="wf-town-icon">${({'bakery':'🥐','coffee':'☕','apparel':'👕','salon':'💇','bank':'🏦','post':'📮','interiors':'🛋','dentist':'🦷','museum':'🏛️','townhall':'🏛️','library':'📚','clinic':'🏥','fire':'🚒','shop':'🛒','school':'🏫','pizza':'🍕','noodle':'🍜','burger':'🍔','caribbean':'🍗','airport':'✈️','parliament':'🏛️'}[p.id]||'✦')}</span><span><strong>${esc(p.name)}</strong><small>${Object.keys(p.spots||{}).length} things to explore · ${esc((p.intro||'').split(':')[0])}</small></span><b>→</b></a>`).join('')}</div>
+    </section>
     <details class="wf-people-drawer"><summary>Meet the people of Wonderfield <span>＋</span></summary><div class="chars">${Object.entries(WORLD.CHARACTERS).map(([k,ch])=>`<button class="char-card" data-char="${k}">${WORLD.charSvg(k,72)}<strong>${esc(ch.name)}</strong><small>${esc(ch.kind)}</small></button>`).join('')}</div></details>`;
   document.getElementById('whereBtn').onclick = () => SIM.where();
   document.getElementById('tripBtn').onclick = planJourney;
