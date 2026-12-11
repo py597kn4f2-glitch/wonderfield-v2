@@ -914,6 +914,52 @@
       const fenceM = k.M('#2f6f9f', { pat: 'metal', metal: 0.4 }); [[7.3, 25, 14.7, 25.1], [14.7, 17, 14.8, 25.1]].forEach(([x0, z0, x1, z1]) => { B(x1 - x0 + 0.06, 1.1, z1 - z0 + 0.06, fenceM, (x0 + x1) / 2, 0, (z0 + z1) / 2, scene); boxCol(cols, x0, z0, x1, z1); }); B(5.4, 1.1, 0.06, fenceM, 12, 0, 17, scene); boxCol(cols, 9.3, 16.95, 14.8, 17.05);
       const ball = S(0.13, k.M('#e07a3a', { pat: 'none', rough: 0.6 }), 12, 0.13, 21, scene); animated.push((dt, t) => { ball.position.y = 0.13 + Math.abs(Math.sin(t * 2.2)) * 0.5; });
       const it = { portal: 'school', label: 'School', key: 'neighbourhood:school', env: 'neighbourhood', spot: 'school', obj: door, top: new T.Vector3(0, 5.8, 16.8), stand: new T.Vector3(0, 0, 15.4) }; door.userData.pick = it; spots.push(it); }
+    /* ---------- civic quarter: library, clinic, fire station and town hall ----------
+       A connected public-services street, with real doors into the matching learning simulations. */
+    {
+      const civic = [
+        [78, 'library', 'WONDERFIELD LIBRARY', '#d9c6a7', '#315c4b', '📚', 'Library'],
+        [88, 'clinic', 'COMMUNITY HEALTH CLINIC', '#d9e8e5', '#347f80', '✚', 'Clinic'],
+        [98, 'fire', 'ESSEX FIRE & RESCUE', '#e7c1b7', '#a53c32', '🚒', 'Fire station'],
+        [108, 'townhall', 'WONDERFIELD TOWN HALL', '#d7d9df', '#405a70', '🏛', 'Town Hall']
+      ];
+      civic.forEach(([x,id,nm,col,accent,emoji,label]) => {
+        const z = -22;
+        building(scene, { x, z, ry: 0, w: 7.6, h: id === 'townhall' ? 5.2 : 4.2, d: 7.2, col, pat: id === 'fire' ? 'brick' : 'plaster', roof: id === 'townhall' ? 'hip' : 'flat', roofCol: accent, sign: nm, signBg: accent, door: '#354c50', keepCol: true, awning: false });
+        solid(cols, x, z, 8.0, 7.6);
+        // A broad accessible approach from each entrance to the public street.
+        B(2.8, 0.05, 17.0, k.M('#cfc8b8', { pat: 'paving' }), x, 0.03, -11.7, scene, { cast: false });
+        B(3.8, 0.08, 0.22, k.M('#d8b85e', { pat: 'paving' }), x, 0.07, -13.2, scene, { cast: false });
+        // Street furniture, planting and a small identity marker.
+        C(0.42, 0.08, 0.42, k.M('#81966e', { pat: 'grass' }), x - 3.0, 0.18, -17.0, scene, { seg: 12 });
+        C(0.42, 0.08, 0.42, k.M('#81966e', { pat: 'grass' }), x + 3.0, 0.18, -17.0, scene, { seg: 12 });
+        const marker = grp(x + 2.25, 0, -17.8, scene);
+        C(0.055, 0.055, 1.45, '#42535a', 0, 0.72, 0, marker, { seg: 8 });
+        sign(emoji + ' ' + label, 1.35, 0.36, 0, 1.55, 0, marker, { bg: accent, fg: '#fff' });
+        const door = grp(x, 0, -18.25, scene);
+        const it = { portal: id, label, key: 'town:' + id, env: 'town', spot: id, obj: door, top: new T.Vector3(x, 5.4, -18.0), stand: new T.Vector3(x, 0, -15.7) };
+        door.userData.pick = it; spots.push(it);
+        (scene.userData.civicDoors = scene.userData.civicDoors || []).push({ id, x, z: -18.25, stand: -15.7 });
+      });
+      // A shared civic green gives the district a recognizable public centre.
+      B(33, 0.08, 13, k.M('#83a96f', { pat: 'grass' }), 93, 0.04, -36.0, scene, { cast: false });
+      B(33.5, 0.08, 0.35, k.M('#d1c6ae', { pat: 'paving' }), 93, 0.09, -29.3, scene, { cast: false });
+      B(33.5, 0.08, 0.35, k.M('#d1c6ae', { pat: 'paving' }), 93, 0.09, -42.7, scene, { cast: false });
+      for (let i = 0; i < 5; i++) {
+        const x = 81 + i * 6;
+        C(0.42, 0.55, 0.42, k.M('#8a765c', { pat: 'wood' }), x, 0.55, -36.0, scene, { seg: 10 });
+        C(0.06, 0.06, 1.1, k.M('#6b5948', { pat: 'wood' }), x, 1.2, -36.0, scene, { seg: 8 });
+      }
+      // Accessible seating and a play feature at the edge of the green.
+      B(3.0, 0.18, 0.48, k.M('#8b684d', { pat: 'wood' }), 83, 0.48, -39.2, scene);
+      B(3.0, 0.18, 0.48, k.M('#8b684d', { pat: 'wood' }), 103, 0.48, -39.2, scene);
+      const play = grp(93, 0, -35.5, scene);
+      C(0.08, 0.08, 2.6, '#557b83', -2.0, 1.3, 0, play, { seg: 10 });
+      B(4.4, 0.16, 0.18, k.M('#d5a84d', { pat: 'metal' }), 0, 2.45, 0, play);
+      [-1.5, 1.5].forEach(x => B(0.12, 1.2, 0.12, '#557b83', x, 0.6, 0, play));
+      const plaque = grp(93, 0, -43.0, scene);
+      sign('CIVIC GREEN  ·  EVERYONE BELONGS', 4.8, 0.55, 0, 2.2, 0, plaque, { bg: '#315c4b', fg: '#fff' });
+    }
     /* pizza parlour you can walk into */
     { building(scene, { x: 61, z: -8.4, w: 6.6, h: 3.6, d: 6, col: '#f1d7b8', pat: 'brick', roof: 'flat', sign: 'PIZZA PARLOUR', signBg: '#b5523b', door: '#7a3b2a' }); solid(cols, 61, -8.4, 7.2, 6.6);
       const aw = grp(61, 2.5, -5.2, scene); for (let i = 0; i < 8; i++) B(0.8, 0.08, 1.0, i % 2 ? '#fbf8f2' : '#b5523b', -2.8 + i * 0.8, 0, 0.3, aw, { rx: 0.3 });
