@@ -1,0 +1,76 @@
+# Wonderfield implementation register
+
+Build: artifact version 1796598686-44cd (v10), 6 Dec 2026.
+IDs follow the handoff: letters A to J are "New user requirements, Dec 2026", numbers are sections of "Master requirements".
+Test IDs refer to TEST-REPORT.md. "Not run" means no test was run for that row.
+
+| ID | Requirement | Status | Source files | What works | Gap | Dependency | Test ID | Test result |
+|---|---|---|---|---|---|---|---|---|
+| A / 3.3 | Pyjamas and bedtime state | IMPLEMENTED | js/life.js (bedtime, lightsOut), js/sim.js (CLOTHES pj-*), js/w3d.js (pyjamas top) | Bedtime routine: wash, pyjamas, hair protection, lights out. Asleep state saved in c.state. 4 pyjama sets drawn in 3D. | Hygiene steps are taps, not 3D animations. | none | H1 | Pass |
+| A | Bonnet, durag, satin scarf, satin pillowcase | IMPLEMENTED | js/w3d.js (wrapped headwear), js/sim.js, js/life.js | Owned hair protection chosen at bedtime or in wardrobe; shows on avatar and hides hair under it; optional, with inclusive wording ("some people", "or none"). | Not tested on every one of the hair styles. | none | H1 | Pass (bonnet only) |
+| B / 3.2 | Getting dressed for school | IMPLEMENTED | js/life.js (dressForSchool, packBag, changeAfterSchool) | 5 steps (top, bottom, shoes, coat, bag) with gentle "swap or keep" prompts from uniform, PE and weather; packing the bag; after school, put each item away and change back. | none known | none | H1 | Pass |
+| B | Uniform settings | IMPLEMENTED | js/life.js (settingsHtml), js/sim.js (u-* items, uni()) | Grown-up sets jumper colour, bottoms, tie, crest and shoes; uniform items take those colours. | none known | none | H7 | Pass (settings saved; uniform colour on avatar not separately checked) |
+| B | Outfit kept after scene change and reload | UNVERIFIED | js/sim.js (wear, saved looks), js/life.js (noteOutfit) | Outfit is stored on the child record. | No reload test was run this round. | none | none | Not run |
+| C / 3.1 | Days of week, school days, holidays, PE, events | IMPLEMENTED | js/life.js (schoolCfg, day, phase), js/adult.js (Days, travel and money tab) | Weekend and holiday suppress school; PE day changes kit prompts; trips, non-uniform and closure days; "Try a day" preview of any date and time. | Swimming day is stored but has no separate kit step. | none | H1, H7 | Pass |
+| D / 8 | Bus stop must not block the driveway | IMPLEMENTED | js/w3d-world.js (BUS_STOPS home x -25) | Stop moved off the driveway; bus journeys use the new stop. Car leaves and returns home. | Not inspected from several camera angles by a person. | none | H6 | Pass (car route) |
+| E / 9.1 | Several instruments playing at once | IMPLEMENTED | js/music.js | Multi-track song, 18 instruments, per-track volume, mute and solo, live during playback. | none known | none | H5 | Pass |
+| F / 9.2 | Studio beyond beats | IMPLEMENTED | js/music.js | Melody, chords, bass, drums and percussion tracks; verse and chorus sections; play live keyboard and chord strum; 8 lessons; 6 challenges. | Audio quality is synthesised, not sampled. | none | H5 | Pass |
+| G / 10.1, 10.4 | Jobs in every establishment | IMPLEMENTED | js/life.js (ROLES, ENG, shift, jobs), js/sim.js (staff door spots) | 63 roles in 14 places. Each shift changes the place (served, happiness, prices, stock, window) and pays into the ledger. Closed places give practice shifts. | Manager and rota roles are locked for younger children until 3 shifts. | none | H1, H8 | Pass (librarian, barista); other roles not each run |
+| I / 10.2 | Fashion careers | IMPLEMENTED | js/life.js (consult, display, design, till) | Stylist and personal shopper with 3D preview; cashier; visual merchandiser dresses window mannequins; designer makes a garment that goes on sale and into the wardrobe. | none known | none | H1 | Pass (designer); others not run |
+| J / 10.3 | Hair careers | IMPLEMENTED | js/life.js (hair, book, manage) | Stylist, barber and braider with a 3D customer; receptionist diary; salon manager. | Hair result uses existing hair styles. | none | none | Not run |
+| H / 11 | NPC customers | PARTIAL | js/w3d-world.js (navGrid, walkers, customersInside, streetShoppers) | Customers come in through the door, browse, queue, get served, sit (coffee, pizza, salon) and leave, while the place is open, whether or not the child works. Street shoppers enter north-side high-street doors. A* paths avoid walls and furniture; people wait for each other and the player. | Outdoor shoppers only use north-side high-street shops. Customers do not visibly pay at the till. | none | H3 | Pass (4 customers each in 6 places) |
+| 7.2 | Parent always present, not forced into solo play | IMPLEMENTED | js/w3d-world.js (companion), js/child.js, js/life.js (permits.collab) | Grown-up walks with the child; joining in is ask, always or watch, set by the parent. | Not walked through every transport mode this round. | none | H7 | Pass (settings) |
+| 7.2 | Independent travel only with parent permission, not by age | IMPLEMENTED | js/life.js (permits), js/child.js (canGoAlone) | Going alone is off by default at every age; parent can allow it and limit areas and modes. | none known | none | H7 | Pass |
+| 12 | Ledger and pocket money | IMPLEMENTED | js/sim.js (ledgered wallet), js/life.js | Every wallet change is logged with a reason; pocket money; parent can pause spending. No real money. | Spending pause inside a shop was not confirmed by the test. | none | H7 | Partial pass |
+| 5.1, 5.3 | Apparel store categories and wardrobe | IMPLEMENTED | js/sim.js (RACKS, CAT, wardrobe) | 12 categories; wardrobe by slot with saved looks (day, school, sleep). | none known | none | H1 | Pass |
+| 6.2 | Home builder: walls, doors, windows, rooms | MISSING | js/w3d-world.js (build mode) | Furniture place, move, rotate, remove, undo, redo, reset; wall paint and floors; doorways kept clear. | No adding or moving walls, doors, windows or rooms. | Large rework of house geometry | none | Not run |
+| 6.3 | Furniture catalogue on the bedroom computer | PARTIAL | js/sim.js (computer), js/w3d-world.js (Home & Living shop) | Order furniture, it goes into the household inventory; Home & Living showroom in town. | No 3D preview before ordering; no choice of room for delivery. | none | none | Not run this round |
+| 4 | Avatar quality | PARTIAL | js/w3d.js | Procedural avatars with layered clothes, sheen, eyelids, fingers, uniform, pyjamas, hair wraps. | Still built from simple shapes, not sculpted models. | Model hosting (asset packs cannot be published from here) | none | Not run |
+| 14 | Town autonomy, staff schedules | PARTIAL | js/life.js (HOURS, rota), js/w3d-world.js | Opening hours, customers, street shoppers, traffic. | Staff do not keep their own schedules; shops are shut at night (use "Try a day"). | none | none | Not run |
+| 13 | Curriculum knowledge graph | PARTIAL | js/adult.js (placesForObj, nextOf), js/curriculum-data.js | Objectives show "Places in the world that practise this" and "Leads on to". | No misconception checks. | Subject-expert review | none | Not run |
+| 16 | School platform | BLOCKED | js/adult.js (teacher demo) | Demo teacher view with PIN. | Real schools and teacher logins. | Backend and accounts | none | Not run |
+| 17 | Accessibility | PARTIAL | css, js | Keyboard walking, read aloud, captions. | No screen reader or reduced-motion test; no wheelchair workstations in jobs. | none | H8 (keyboard) | Keyboard pass |
+| 18 | Security, auth and production persistence | BLOCKED | js/store.js | Per-user private artifact storage. | Server-side auth, separate logins, backups. | Production backend | none | Not run |
+
+## Civics, politics and government (handoff v2, CIVICS-POLITICS-GOVERNMENT.md), build 1796734414-13c3, 8 Dec 2026
+
+| ID | Requirement | Status | Source files | What works | Gap | Test ID | Test result |
+|---|---|---|---|---|---|---|---|
+| CIV-1 | Strand 1: community, rules, fairness; rule vs law vs policy vs preference | IMPLEMENTED | js/civics.js (rules) | Early band: fair play and community helpers; middle and older: sort preference, rule, policy and law; rule of law. | Content draft, needs expert review | CV1 | Pass |
+| CIV-2 | Strand 2: government and institutions, country comparison | IMPLEMENTED | js/civics.js (CO, country, countryCard, parliament) | Evergreen institutions for England, Scotland, Wales, Northern Ireland, Ireland, US, Canada, Australia, NZ, South Africa, Nigeria, India, France, Spain, Germany, plus a generic fallback. Town Hall card shows the child's own country. | Side-by-side comparison of any two of 15 places (civics.js compare) with generated questions; facts still need specialist review | CV4, CV9 | Pass |
+| CIV-3 | Strand 3: democracy and elections | IMPLEMENTED | js/civics.js (election) | Fictional parties with manifestos and costed promises, moderated equal-time debate, secret ballot, count with tally, opposition; country voting age and system. | Child cannot yet design their own party | CV2 | Pass |
+| CIV-4 | Strand 4: law, justice and rights | IMPLEMENTED | js/civics.js (court, rules) | Fictional civil case: sort allegation, evidence, witness account, argument and finding; due process, innocent until proven guilty, civil vs criminal, juries (older). | Added a mock jury trial (burden and standard of proof, civil vs criminal standard) and UN Convention on the Rights of the Child questions | CV10 | Pass |
+| CIV-5 | Strand 5: citizenship and participation | IMPLEMENTED | js/civics.js (action) | Community action studio: choose a fictional issue, identify stakeholders, choose petition, consultation, volunteering or letter, write it; saved only in the child's notebook. | none known | CV1 | Pass (opened) |
+| CIV-6 | Strand 6: political ideas and policy | IMPLEMENTED | js/civics.js (ideas) | Older children and teens: four simplified traditions described as their supporters would; compare by aims, evidence, cost and who is affected; no correct ideology. | Seminar room (15+) adds political philosophy, policy analysis and political economy readings with questions; balance review by experts still advised | CV11 | Pass |
+| CIV-7 | Strand 7: media and political literacy | IMPLEMENTED | js/civics.js (news) | Sort fact, opinion, advert, satire and out-of-date; misleading charts and omission (older); disagreement does not make claims equal. | none known | CV1 | Pass (opened) |
+| CIV-8 | Strand 8: economics and public finance | IMPLEMENTED | js/civics.js (budget, council) | Public budget with 18 tokens across 6 services, visible consequences, overspend means borrowing with interest; council budget with opportunity cost. | National debt only touched on | CV1 | Pass (opened) |
+| CIV-9 | Strand 9: international relations | IMPLEMENTED | js/civics.js (world) | Fictional Northvale and Southmere share a river: share, trade, mediator or dam, with consequences; UN basics for older children. | Real cases for older children: Indus Waters Treaty (1960), Montreal Protocol (1987); seminar on international law, UN Security Council, Geneva Conventions, ICJ | CV11 | Pass |
+| CIV-10 | Country-specific adaptation | IMPLEMENTED | js/civics.js (CO), js/adult.js (H.context) | Institutions, bill stages, representatives, voting age and system follow the family's country setting; UK devolution explained per nation; no office holders, dates or party positions. | Accuracy review by specialists needed | CV4 | Pass |
+| CIV-11 | Interactive experiences 1 to 8 | IMPLEMENTED | js/civics.js, js/w3d-world.js (townhall builder and interior), js/sim.js (INSIDES townhall), js/world.js (townhall spot, Ms Mensah) | Walk-in 3D Town Hall up a path from the town square, with council chamber, polling station, Parliament model, treasury table, courtroom, news desk, world summit table, community action studio and rules corner. | Walk-in Parliament through a door in the Town Hall: debating chamber, committee room (amendments), public gallery (debate and division), map of parliaments | CV3, CV12 | Pass |
+| CIV-12 | Developmental progression | IMPLEMENTED | js/civics.js (B(), teen()), civics objectives CIV-OBJ-001 to 009 with prerequisites | Early, middle and older bands change content; age 12+ unlocks "Comparing ideas" and harder questions; objectives chained by prerequisites. | Five stages covered: early (3 to 5), middle (6 to 8), older (9 to 11), 12+ (comparing ideas, jury trial, harder questions) and 15+ (seminar room on constitutions, philosophy, policy, political economy, international law, research methods) | CV11 | Pass |
+| CIV-13 | Assessment and evidence, not preference | IMPLEMENTED | js/civics.js (check, learnt) | Only knowledge questions are scored and recorded; votes, budgets, choices and opinions are never saved. | none known | CV2 | Pass (record checked for vote text: not present) |
+| CIV-14 | Neutrality and safeguarding | IMPLEMENTED | js/civics.js (FICT, NEUTRAL, settingsCard) | Every screen labelled as fictional; privacy note; no live current affairs; no contact with real officials or public posting; grown-up switch to turn the Town Hall off. | Editorial review of all wording still needed | CV5 | Pass (settings card renders) |
+| CIV-15 | Teen (Studio) interface readable | FIXED | css/app2.css | The .studio card style also matched body.studio, turning all text white on white pop-ups for teenagers. Scoped to non-body elements. | none | CV13 | Pass |
+| CIV-16 | Expert review of civics content | BLOCKED | js/civics.js | Content marked draft_for_review. | Needs subject and safeguarding specialists, which only the project owner can arrange | none | Not run |
+
+## Lessons and homework (Tee, 8 Dec 2026)
+| Item | Status | Where |
+|---|---|---|
+| Maths and English lessons not repetitive: new topic each lesson, fresh questions, no repeats | Done | js/lessons.js, sim.js school.lesson |
+| Ms Rivera sets homework from the day's topics, due next school day | Done | homework.js fromSchool, sim.js Home time |
+| Do homework at home, book bag, hand in at classroom tray or register | Done | homework.js folder/doIt/tray, w3d-world.js |
+| Marked homework returned with stars and comment | Done | homework.js riveraMark |
+| Teacher sets homework (questions, writing, reading log), sees submissions, marks | Done | homework.js teacherBlock/setForm/subsView, adult.js |
+| Grown-up sees homework status | Done | homework.js parentCard |
+
+## v19 (8 Dec 2026)
+| Item | Where | Status |
+|---|---|---|
+| Food Street restaurants (noodle, burger, Caribbean) | w3d-world.js buildWorld, sim.js INSIDES, life.js HOURS/ROLES | Built, tested |
+| 3D chef job (wash, fridge, prep, cook timer, temp probe, allergies, pass) | restaurant3d.js | Built, tested ages 7 and 9 |
+| 3D waiter job (seat, order, serve, bill, change, wait times) | restaurant3d.js | Built, tested |
+| Chairs/stuck fix, straight walking | w3d-world.js collide/npcSoft, yaw, joystick snap | Built, tested |
+| Label stacking, setUseText | w3d-world.js declutter | Built, tested |
+| Cars/buses solid and stop for people | w3d-world.js traffic | Built, tested |
+| Sleep in bed | w3d-world.js bedroom, life.js sleepNow | Built, tested |
+| Ticket machine + ticket check on boarding | sim.js ticketMachine, tripBy | Built, tested |

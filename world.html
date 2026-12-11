@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18333d"><meta name="description" content="A continuous learning universe from early childhood through adolescence.">
+<title>Wonderfield</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318333d'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app2.css">
+<link rel="stylesheet" href="css/app3.css">
+<link rel="stylesheet" href="css/sim.css">
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
+<div class="app no-side">
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="brand" href="#start"><div class="brandmark">✦</div><span class="brand-name">Wonderfield</span></a>
+  <div class="topright" id="topright"></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="main" id="main" tabindex="-1"><p>Loading…</p></main>
+</div>
+</div>
+<div id="captions" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">This site needs JavaScript to run.</p></noscript>
+<script type="module">
+/* three.js for the 3D world, from a public CDN; a local copy is only used during development. */
+const SRC = ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js', 'https://unpkg.com/three@0.170.0/build/three.module.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.170.0/three.module.min.js', './js/vendor/three.module.min.js'];
+let T = null; for (const u of SRC) { try { T = await import(u); if (T && T.WebGLRenderer) break; T = null; } catch (e) { } }
+if (T) window.THREE = T; window.dispatchEvent(new Event('three-ready'));
+</script>
+<script src="js/curriculum-data.js"></script>
+<script src="js/civics.js"></script>
+<script src="js/misconceptions.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/store.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/w3d.js"></script>
+<script src="js/w3d-world.js"></script>
+<script src="js/activities.js"></script>
+<script src="js/activities2.js"></script>
+<script src="js/activities3.js"></script>
+<script src="js/music.js"></script>
+<script src="js/core.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/homework.js"></script>
+<script src="js/library.js"></script>
+<script src="js/life.js"></script>
+<script src="js/work3d.js"></script>
+<script src="js/kitchen3d.js"></script>
+<script src="js/restaurant3d.js"></script>
+<script src="js/transport3d.js"></script>
+<script src="js/travel.js"></script>
+<script src="js/child.js"></script>
+<script src="js/adult.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
