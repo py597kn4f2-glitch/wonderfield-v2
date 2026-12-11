@@ -123,22 +123,31 @@ function talkTo(ck, envId) {
 function renderMap() {
   const r = rec(); const visited = new Set(r.discoveries.map(d => d.split(':')[0]));
   const three = window.WF3D && WF3D.ok;
-  main().innerHTML = `${header(t('navWorld').toUpperCase(), t('worldTitle'), three ? 'Walk anywhere: your home, the garden, the neighbourhood, the village, the town, the World Gate and the Studio. Nothing is locked.' : 'Every place stays open. Wander anywhere: some places have more for older explorers, but nothing is locked away.')}
-  ${three ? '<div class="scene3d" id="w3d"></div>' : `<div class="worldmap">${WORLD.ENVS.map((e, i) => `<a class="map-node n${i}" href="#place-${e.id}" style="--tint:${e.tint}"><span class="map-dot">${['🏡', '🌳', '🚲', '🏘️', '🏙️', '🌍', '✦'][i]}</span><strong>${esc(e.name)}</strong>${visited.has(e.id) ? '<small>Visited</small>' : ''}</a>`).join('')}
-  <svg class="map-path" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M60 230 C200 120 300 260 420 170 S640 60 760 150 S900 260 960 120" fill="none" stroke="#c9b48a" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/></svg></div>`}
-  <div class="section-head"><div><h2>Places</h2><p>Jump straight to a place.</p></div></div>
-  <div class="spot-list">${WORLD.ENVS.map((e, i) => `<a class="spot ${visited.has(e.id) ? 'found' : ''}" href="#place-${e.id}">${['🏡', '🌳', '🚲', '🏘️', '🏙️', '🌍', '✦'][i]} ${esc(e.name)}</a>`).join('')}</div>
-  <div class="section-head"><div><h2>Where in the world am I?</h2><p>Zoom out from your home to your town, country, continent and planet.</p></div><button class="btn" id="whereBtn">🌍 Zoom out from home</button></div>
-  <div class="section-head"><div><h2>Go on a journey</h2><p>Walk, cycle, catch the bus or take the car, always with a grown-up beside you.</p></div><button class="btn" id="tripBtn">🧭 Plan a journey</button></div>
-  <div class="section-head"><div><h2>Places to visit today</h2><p>Real places you can explore now, through the arches at the World Gate.</p></div></div>
-  <div class="grid">${WORLD.DESTS.filter(d => d.id !== 'egypt' && !d.city).map(d => `<a class="card dest activity" href="#place-${d.id}" style="background:${d.tint}"><div class="symbol">${{ body: '🫀', ocean: '🐋', egypt: '🏺', space: '🚀' }[d.id]}</div><h3>${esc(d.name)}</h3><p>${esc(d.intro.split(':')[1] || '')}</p>${visited.has(d.id) ? '<span class="tag">Visited</span>' : ''}</a>`).join('')}</div>
-  <div class="section-head"><div><h2>Journeys back in time</h2><p>History happened long ago. These places looked very different then.</p></div></div>
-  <div class="timeline-strip" aria-label="Timeline"><span class="tl-point" style="left:4%">🏺 Ancient Egypt<br><small>about 4,500 years ago</small></span><span class="tl-point" style="left:47%">🏰 Castles<br><small>about 900 years ago</small></span><span class="tl-point now" style="left:90%">📍 Today</span></div>
-  <div class="grid">${WORLD.DESTS.filter(d => d.id === 'egypt').map(d => `<a class="card dest activity" href="#place-${d.id}" style="background:${d.tint}"><div class="symbol">🏺</div><span class="tag">Long ago</span><h3>${esc(d.name)}</h3><p>${esc(d.intro.split(':')[1] || '')}</p>${visited.has(d.id) ? '<span class="tag">Visited</span>' : ''}</a>`).join('')}</div>
-  <div class="section-head"><div><h2>Characters you will meet</h2></div></div>
-  <div class="chars">${Object.entries(WORLD.CHARACTERS).map(([k, ch]) => `<button class="char-card" data-char="${k}">${WORLD.charSvg(k, 72)}<strong>${esc(ch.name)}</strong><small>${esc(ch.kind)}</small></button>`).join('')}</div>`;
-  document.getElementById('whereBtn').onclick = () => SIM.where(); document.getElementById('tripBtn').onclick = planJourney;
-  main().querySelectorAll('[data-char]').forEach(b => b.onclick = () => showCharacter(b.dataset.char));
+  const name = (child() && child().name) || 'Explorer';
+  const destinations = WORLD.DESTS.filter(d => !d.city);
+  const icon = { body: '🫀', ocean: '🐋', egypt: '🏺', space: '🚀' };
+  main().classList.add('wonderfield-world-page');
+  main().innerHTML = `
+    <section class="wf-world-welcome">
+      <div><div class="eyebrow">YOUR WONDERFIELD</div><h1>Ready to explore, ${esc(name)}?</h1><p>Walk your streets, meet your neighbours and follow whatever makes you curious.</p></div>
+      <div class="wf-world-actions"><button class="btn secondary" id="whereBtn">🌍 See where you are</button><button class="btn" id="tripBtn">🧭 Plan a journey</button></div>
+    </section>
+    <section class="wf-world-stage" aria-label="Your interactive 3D world">
+      ${three ? '<div class="scene3d" id="w3d"></div>' : `<div class="worldmap">${WORLD.ENVS.map((e,i)=>`<a class="map-node n${i}" href="#place-${e.id}" style="--tint:${e.tint}"><span class="map-dot">${['🏡','🌳','🚲','🏘️','🏙️','🌍','✦'][i]}</span><strong>${esc(e.name)}</strong></a>`).join('')}</div>`}
+      <div class="wf-world-caption"><span class="wf-live-dot"></span><span>${three ? 'Your world is open. Tap the ground to walk, or use the joystick.' : 'Choose a place to begin exploring.'}</span></div>
+    </section>
+    <section class="wf-discovery-rail">
+      <div class="wf-rail-heading"><div><div class="eyebrow">BEYOND YOUR FRONT DOOR</div><h2>Where will curiosity take you?</h2></div><span class="wf-progress">${visited.size} places discovered</span></div>
+      <div class="wf-place-rail">${WORLD.ENVS.map((e,i)=>`<a class="wf-place-card" href="#place-${e.id}"><span>${['🏡','🌿','🚲','🏘️','🏙️','🌍','🎨'][i]}</span><strong>${esc(e.name)}</strong><small>${visited.has(e.id)?'Visited · Explore again':'Ready to explore'}</small></a>`).join('')}</div>
+    </section>
+    <section class="wf-discovery-rail">
+      <div class="wf-rail-heading"><div><div class="eyebrow">NEW WORLDS TO DISCOVER</div><h2>Step somewhere extraordinary.</h2></div></div>
+      <div class="wf-destination-rail">${destinations.map(d=>`<a class="wf-destination" href="#place-${d.id}" style="--dest-tint:${d.tint}"><span>${icon[d.id]||'✦'}</span><div><strong>${esc(d.name)}</strong><small>${esc(d.intro.split(':')[1]||'Explore a new world of ideas.')}</small></div><b>→</b></a>`).join('')}</div>
+    </section>
+    <details class="wf-people-drawer"><summary>Meet the people of Wonderfield <span>＋</span></summary><div class="chars">${Object.entries(WORLD.CHARACTERS).map(([k,ch])=>`<button class="char-card" data-char="${k}">${WORLD.charSvg(k,72)}<strong>${esc(ch.name)}</strong><small>${esc(ch.kind)}</small></button>`).join('')}</div></details>`;
+  document.getElementById('whereBtn').onclick = () => SIM.where();
+  document.getElementById('tripBtn').onclick = planJourney;
+  main().querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>showCharacter(b.dataset.char));
   if (three) world3d(document.getElementById('w3d'), { area: 'home' }); else ambientFor('home');
 }
 function showCharacter(k) { const ch = WORLD.CHARACTERS[k]; openModal(`<div class="char-head"><div class="char3d" id="char3d">${WF3D.ok ? '' : WORLD.charSvg(k, 96)}</div><div><h2>${esc(ch.name)}</h2><p class="muted">${esc(ch.kind)}</p></div></div><dl class="facts"><dt>Personality</dt><dd>${esc(ch.personality)}</dd><dt>Loves</dt><dd>${esc(ch.interests)}</dd><dt>Good at</dt><dd>${esc(ch.strengths)}</dd><dt>Story</dt><dd>${esc(ch.story)}</dd><dt>Friends</dt><dd>${esc(ch.friends)}</dd></dl>`, m => { if (WF3D.ok) WF3D.viewer(m.querySelector('#char3d'), () => WF3D.charMesh(k), { dist: 3.2 }); }); }
