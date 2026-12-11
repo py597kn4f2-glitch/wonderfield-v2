@@ -1367,6 +1367,58 @@
     const folk = [[{ skin: 6, hair: 'coils', hairColour: 0, eyes: 0, top: 4, acc: 'none' }, true, -20, 60, 4.6], [{ skin: 1, hair: 'bun', hairColour: 6, eyes: 3, top: 5, acc: 'glasses' }, true, 60, 110, 11.6], [{ skin: 4, hair: 'braids', hairColour: 0, eyes: 1, top: 2, acc: 'none' }, false, 25, 58, 11.6], [{ skin: 3, hair: 'short', hairColour: 1, eyes: 0, top: 3, acc: 'cap' }, true, -70, -36, 4.6], [{ skin: 2, hair: 'headscarf', hairColour: 4, eyes: 1, top: 0, acc: 'none' }, true, 64, 112, 4.6], [{ skin: 7, hair: 'shaved', hairColour: 0, eyes: 0, top: 6, acc: 'hearing aid', mobility: 'wheelchair' }, true, 0, 30, 11.6]];
     folk.forEach(([cfg, ad, xa, xb, z], i) => { const m = X.avatarMesh(cfg, { adult: ad }); m.position.set(xa, 0, z); scene.add(m); let dirn = 1, tw = 0; animated.push((dt, t) => { m.visible = !((scene.userData.night || 0) > 0.7 && i % 2 === 0); if (!m.visible) return; const pl = scene.userData.player; const ahead = pl ? (pl.position.x - m.position.x) * dirn : 99; const near = pl && ahead > -0.4 && ahead < 1.6 && Math.abs(pl.position.z - m.position.z) < 0.9; if (!near) { m.position.x += dirn * dt * 1.3; if (m.position.x > xb) dirn = -1; if (m.position.x < xa) dirn = 1; } m.rotation.y = dirn > 0 ? Math.PI / 2 : -Math.PI / 2; if (!near) tw += dt; animateWalk(m, tw, t, dt, near ? 'idle' : 'walk'); }); });
     const areaName = id => id === 'park' ? 'Park and playground' : id === 'station' ? 'Station and airport' : id ? (env(id) || {}).name : 'Out and about';
+    // WONDERFIELD ESSEX NEIGHBOURHOOD UPGRADE — a new walkable English residential street.
+    // Kept separate from the original village/town so the existing learning world remains intact.
+    {
+      const brick = ['#a85f4b','#b76b55','#c27b63','#9f5948'];
+      const renderHouse = (x, z, i) => {
+        const wall = brick[i % brick.length], roof = i % 2 ? '#554b47' : '#704b42';
+        building(scene, { x, z, w: 7.2, h: 5.2, d: 6.2, col: wall, pat: 'brick', roof: 'gable', roofCol: roof, trim: '#f2eadb', door: ['#315b50','#344e70','#7b453d','#586b48'][i%4], chimneyCol:'#914b3b', flowerBox:true, shutters: i%3===0 ? '#e9dfca' : null });
+        // bay window, sill, door number and tiled front path
+        const front = grp(x,0,z+3.35,scene);
+        B(2.45,1.45,0.72,k.M('#f2eadb',{pat:'plaster'}),0,1.65,0,front);
+        B(2.2,1.15,0.62,k.M('#8fbdd6',{pat:'none',rough:0.08}),0,1.7,0.08,front);
+        [-1,1].forEach(sd=>B(0.08,1.25,0.7,k.M('#f8f2e8',{pat:'noise'}),sd*0.72,1.68,0.08,front));
+        B(2.55,0.12,0.82,k.M('#f8f2e8',{pat:'noise'}),0,0.95,0.06,front);
+        sign(String(12+i),0.23,0.24,1.05,1.35,0.22,front,{bg:'#f7f3e9',fg:'#27343a'});
+        B(1.6,0.08,5.0,k.M('#c7c0b3',{pat:'paving'}),0,0,z+6.4,scene,{cast:false});
+        // front garden, low brick boundary, gate and shrubs
+        B(6.8,0.28,0.16,k.M('#9d6553',{pat:'brick'}),x,0.16,z+7.25,scene,{cast:false});
+        [-2.6,2.6].forEach(dx=>{ S(0.48,k.M(i%2?'#477a45':'#5a8748',{pat:'leaves'}),x+dx,0.42,z+6.55,scene,{s:[1.2,0.9,0.8],seg:9}); });
+        B(0.85,0.75,0.08,k.M('#e9e3d5',{pat:'wood'}),x+2.9,0.5,z+7.25,scene);
+        // wheelie bins beside the side passage
+        [-0.25,0.25].forEach((dx,j)=>{B(0.42,0.75,0.42,k.M(j?'#315c49':'#263d58',{pat:'plastic'}),x+4.2+dx,0.38,z+1.6,scene);B(0.48,0.08,0.46,'#242d30',x+4.2+dx,0.79,z+1.6,scene);});
+        solid(cols,x,z,7.8,6.8);
+      };
+      // A short crescent of individually varied Essex homes, with a real pavement and street.
+      B(68,0.12,7.4,k.M('#555a5e',{pat:'road'}),39,0.02,-27,scene,{cast:false});
+      B(68,0.12,1.25,k.M('#c9c4b9',{pat:'paving'}),39,0.08,-22.65,scene,{cast:false});
+      B(68,0.12,1.25,k.M('#c9c4b9',{pat:'paving'}),39,0.08,-31.35,scene,{cast:false});
+      for(let i=0;i<9;i++) B(0.13,0.025,7.1,k.M('#f4f0e8',{pat:'road'}),6+i*8.1,0.1,-27,scene,{cast:false});
+      for(let i=0;i<7;i++) renderHouse(12+i*9,-17.5,i);
+      // British streetlamps, hedges, trees, parked family cars and postbox.
+      for(let i=0;i<6;i++){
+        const x=8+i*12;
+        C(0.055,0.055,4.3,k.M('#30383c',{pat:'metal',metal:0.55}),x,2.15,-32.1,scene,{seg:8});
+        B(0.75,0.08,0.08,k.M('#30383c',{pat:'metal'}),x+0.32,4.25,-32.1,scene);
+        S(0.16,k.M('#f5e7b7',{pat:'none',emissive:'#f5e7b7',emissiveIntensity:0.5}),x+0.65,4.15,-32.1,scene,{seg:10});
+        tree(scene,x,-35.3,0.8,i%2?'#5e8a50':'#6c9657');
+      }
+      // Red British post box and a bus stop with timetable panel.
+      C(0.38,0.42,1.35,k.M('#b8322b',{pat:'metal',rough:0.45}),-1,0.68,-23.2,scene,{seg:12});
+      C(0.4,0.4,0.13,k.M('#a72825',{pat:'metal'}),-1,1.38,-23.2,scene,{seg:12});
+      B(0.26,0.045,0.025,k.M('#20272a',{pat:'none'}),-1,1.05,-22.98,scene);
+      sign('POST',0.34,0.16,-0.7,1.2,-22.97,scene,{bg:'#f2eee4',fg:'#a72825'});
+      C(0.07,0.07,2.5,k.M('#53636b',{pat:'metal'}),-4,1.25,-31.4,scene,{seg:8});
+      B(1.5,1.25,0.08,k.M('#e8eceb',{pat:'metal'}),-4,2.0,-31.4,scene);
+      B(1.3,0.8,0.04,k.M('#8fbdd6',{pat:'none'}),-4,2.0,-31.34,scene);
+      sign('BUS STOP',0.9,0.2,-4,2.75,-31.3,scene,{bg:'#f2c94c',fg:'#20313a'});
+      // A safe crossing and tactile paving connect the homes to the existing neighbourhood.
+      for(let i=0;i<6;i++) B(0.65,0.035,2.8,k.M('#f5f2eb',{pat:'none'}),-8+i*0.95,0.12,-27,scene,{cast:false});
+      B(3.8,0.04,1.1,k.M('#d9b452',{pat:'paving'}),-5.6,0.14,-29.2,scene,{cast:false});
+      // New area marker for exploration.
+      const crescent=grp(39,0,-39,scene); sign('ESSEX RESIDENTIAL CRESCENT',4.2,0.45,0,2.2,0,crescent,{bg:'#315b50',fg:'#fff'});
+    }
     return { roads, spawn: AREAS[o.area] ? AREAS[o.area].spawn : AREAS.home.spawn, bounds: [-82, -70, 120, 70], areas: AREAS, areaName, bg: '#bfe3f2' };
   }
   function lumpy(r, detail, seed) { const g = new T.IcosahedronGeometry(r, detail); const p = g.attributes.position; const rr = rnd(seed); const seen = new Map(); for (let i = 0; i < p.count; i++) { const key = [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(3)).join(); if (!seen.has(key)) seen.set(key, 0.82 + rr() * 0.3); const f = seen.get(key); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * 0.9, p.getZ(i) * f); } g.computeVertexNormals(); return g; }
